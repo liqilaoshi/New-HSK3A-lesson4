@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HSK 3 第4课 课文3 - 接机与去宾馆</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Noto Sans SC', 'Roboto', sans-serif;
+      background-color: #FFF9F5;
+      color: #2c3e50;
+      user-select: none;
+    }
+
+    /* HSK 3 Signature Coral Orange Theme */
+    .hsk-orange {
+      background-color: #F28C5A;
+    }
+    .hsk-orange-dark {
+      background-color: #D96B38;
+    }
+    .hsk-orange-light {
+      background-color: #FFF2EB;
+    }
+
+    /* Page Navigation Transitions */
+    .page {
+      display: none;
+      opacity: 0;
+      transition: opacity 0.3s ease-in-out;
+    }
+    .page.active {
+      display: block;
+      opacity: 1;
+    }
+
+    /* All Words Hoverable Tooltip Style */
+    .word-tip {
+      color: #2c3e50;
+      padding: 1px 3px;
+      border-radius: 5px;
+      cursor: pointer;
+      position: relative;
+      display: inline-block;
+      transition: all 0.18s ease;
+    }
+
+    .word-tip:hover {
+      background-color: #FFE4D4;
+      color: #B84A1A;
+      transform: translateY(-1px);
+    }
+
+    /* Target Lesson New Words Highlight */
+    .vocab-hl {
+      color: #C85A28;
+      font-weight: 700;
+      background-color: #FFF0E6;
+      padding: 2px 6px;
+      border-radius: 6px;
+      border-bottom: 2px solid #F28C5A;
+      cursor: pointer;
+      position: relative;
+      display: inline-block;
+      transition: all 0.2s ease;
+    }
+
+    .vocab-hl:hover {
+      background-color: #F28C5A;
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .vocab-tooltip {
+      visibility: hidden;
+      opacity: 0;
+      position: absolute;
+      bottom: 130%;
+      left: 50%;
+      transform: translateX(-50%) translateY(8px);
+      transition: all 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      z-index: 60;
+      width: 225px;
+      pointer-events: none;
+      text-align: left;
+      font-weight: 400;
+    }
+
+    .word-tip:hover .vocab-tooltip,
+    .word-tip:focus .vocab-tooltip,
+    .vocab-hl:hover .vocab-tooltip,
+    .vocab-hl:focus .vocab-tooltip {
+      visibility: visible;
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+
+    .vocab-tooltip::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      margin-left: -6px;
+      border-width: 6px;
+      border-style: solid;
+      border-color: #1E293B transparent transparent transparent;
+    }
+
+    /* Quiz Option Custom Style */
+    .quiz-option {
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .quiz-option:hover {
+      background-color: #FFF5F0;
+      border-color: #F28C5A;
+    }
+    .quiz-option.selected {
+      background-color: #F28C5A !important;
+      color: white !important;
+      border-color: #F28C5A !important;
+    }
+    .quiz-option.correct {
+      background-color: #dcfce7 !important;
+      color: #15803d !important;
+      border-color: #22c55e !important;
+    }
+    .quiz-option.wrong {
+      background-color: #fee2e2 !important;
+      color: #b91c1c !important;
+      border-color: #ef4444 !important;
+    }
+
+    /* Recording Pulsing animation */
+    .mic-recording {
+      animation: pulse-ring 1.2s infinite;
+      background-color: #ef4444 !important;
+      color: white !important;
+    }
+
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5); }
+      70% { box-shadow: 0 0 0 14px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between pb-10">
+
+  <!-- Main Container -->
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 w-full flex-grow">
+
+    <!-- Top Navigation Header Banner -->
+    <div class="hsk-orange rounded-2xl p-5 sm:p-6 text-white shadow-md mb-6 relative overflow-hidden">
+      <div class="flex flex-wrap justify-between items-center gap-3 mb-3">
+        <div class="inline-block bg-white/25 backdrop-blur-md text-white text-xs sm:text-sm font-semibold px-4 py-1 rounded-full">
+          HSK 3 · Lesson 4 · Text 3
+        </div>
+        <!-- Pagination Tabs (Up to Part 5 / Page 5) -->
+        <div class="flex flex-wrap gap-1.5 sm:gap-2">
+          <button onclick="goToPage(1)" id="tabBtn1" class="text-xs px-2.5 py-1.5 rounded-lg bg-white text-orange-800 font-bold shadow-xs transition">1. 课文与生词</button>
+          <button onclick="goToPage(2)" id="tabBtn2" class="text-xs px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 transition text-white">2. 第一部分(单选)</button>
+          <button onclick="goToPage(3)" id="tabBtn3" class="text-xs px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 transition text-white">3. 第二部分(认读)</button>
+          <button onclick="goToPage(4)" id="tabBtn4" class="text-xs px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 transition text-white">4. 第四部分(句子)</button>
+          <button onclick="goToPage(5)" id="tabBtn5" class="text-xs px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 transition text-white">5. 第五部分(问答)</button>
+        </div>
+      </div>
+      <div class="text-xl sm:text-2xl md:text-3xl font-bold flex items-center gap-2 leading-snug">
+        <span>课文3</span>
+        <i class="fa-solid fa-car text-white/90 text-lg sm:text-xl"></i>
+        <span>司机小李来接杨同乐和王一飞。</span>
+      </div>
+      <p class="text-white/95 text-sm sm:text-base font-normal mt-1 italic">
+        Driver Xiao Li came to pick up Yang Tongle and Wang Yifei.
+      </p>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- PAGE 1: 课文三 & 生词 (18-24)               -->
+    <!-- ========================================== -->
+    <div id="page1" class="page active">
+      
+      <div class="bg-orange-50 border border-orange-200 rounded-xl p-3 mb-6 flex items-center gap-2 text-xs sm:text-sm text-orange-900">
+        <i class="fa-solid fa-lightbulb text-amber-500 text-base"></i>
+        <span>提示：鼠标滑到对话中<b>任何一个词语</b>均可查看读音、词性与英译（<b>橙底词</b>为本课重点生词 #18–#24）。点击任意词语可听标准发音。</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-6">
+        
+        <!-- Left 8 cols: Dialogue Bubbles (Every word annotated) -->
+        <div class="lg:col-span-8 bg-white rounded-3xl p-4 sm:p-6 shadow-sm border border-orange-100 space-y-5" id="dialogueContainer">
+          <!-- Dynamically rendered with word-by-word hover tooltips -->
+        </div>
+
+        <!-- Right 4 cols: New Words Sidebar (#18 - #24) -->
+        <div class="lg:col-span-4 bg-[#FDE4D4]/70 rounded-3xl p-5 border border-orange-200 shadow-sm sticky top-6">
+          <div class="flex justify-between items-center border-b border-orange-200 pb-3 mb-4">
+            <h3 class="font-bold text-gray-800 text-lg flex items-center gap-2">
+              <span class="bg-white text-orange-700 px-2.5 py-0.5 rounded-lg text-sm border border-orange-200">生词</span>
+              New Words
+            </h3>
+            <button onclick="speakAllVocab()" class="text-orange-800 hover:text-orange-950 text-xs font-medium flex items-center gap-1 bg-white px-2.5 py-1 rounded-lg border border-orange-200 shadow-2xs">
+              <i class="fa-solid fa-volume-high"></i> 朗读生词
+            </button>
+          </div>
+
+          <div class="space-y-2.5" id="wordListSidebar">
+            <!-- Dynamic vocab list -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Page 1 Navigation -->
+      <div class="flex justify-end">
+        <button onclick="goToPage(2)" class="px-8 py-3.5 hsk-orange hover:bg-[#e07946] text-white font-bold rounded-xl shadow-lg transition duration-200 flex items-center gap-2">
+          下一页：第一部分（汉英单选测试）
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- ========================================== -->
+    <!-- PAGE 2: 第一部分 —— 汉-英单项选择小测试      -->
+    <!-- ========================================== -->
+    <div id="page2" class="page">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-orange-100 mb-6">
+        <div class="border-b border-gray-100 pb-4 mb-6 flex justify-between items-center">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-gray-800">
+              第一部分：生词汉-英单项选择小测试
+            </h2>
+            <p class="text-gray-500 text-sm mt-1">Part 1: Vocabulary Chinese-to-English Quiz</p>
+          </div>
+          <div class="text-right">
+            <span class="text-xs text-gray-400 block">得分</span>
+            <span id="quizScoreTag" class="text-xl font-bold text-orange-600">未提交</span>
+          </div>
+        </div>
+
+        <div id="quizContainer" class="space-y-6">
+          <!-- Dynamic quiz items -->
+        </div>
+
+        <div class="mt-8 pt-4 border-t border-gray-100 flex justify-between items-center">
+          <button onclick="resetQuiz()" class="px-5 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium rounded-xl transition">
+            <i class="fa-solid fa-rotate-right mr-1"></i> 重置选择
+          </button>
+          <button onclick="submitQuiz()" class="px-7 py-2.5 hsk-orange hover:bg-[#e07946] text-white font-bold rounded-xl shadow-md transition">
+            <i class="fa-solid fa-check mr-1"></i> 提交答案
+          </button>
+        </div>
+      </div>
+
+      <div class="flex justify-between items-center">
+        <button onclick="goToPage(1)" class="px-6 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium rounded-xl transition">
+          <i class="fa-solid fa-arrow-left mr-1"></i> 返回第一页
+        </button>
+        <button onclick="goToPage(3)" class="px-8 py-3.5 hsk-orange hover:bg-[#e07946] text-white font-bold rounded-xl shadow-lg transition duration-200 flex items-center gap-2">
+          下一页：第二部分（认读测试）
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- PAGE 3: 第二部分 —— 语音识别认读测试        -->
+    <!-- ========================================== -->
+    <div id="page3" class="page">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-orange-100 mb-8">
+        <div class="border-b border-gray-100 pb-4 mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold text-gray-800">
+              第二部分：汉字认读能力测试（无拼音）
+            </h2>
+            <p class="text-gray-500 text-sm mt-1">Part 2: Character Oral Reading Test (One Word at a Time)</p>
+          </div>
+          <!-- Progress Indicator -->
+          <div class="bg-orange-50 text-orange-800 border border-orange-200 px-4 py-1.5 rounded-full text-xs font-bold">
+            词语进度: <span id="speechWordIndexTag" class="text-orange-600 text-sm">1</span> / <span id="speechTotalWordsTag">7</span>
+          </div>
+        </div>
+
+        <div class="mt-2 text-xs bg-amber-50 text-amber-800 border border-amber-200 p-2.5 rounded-lg flex items-center gap-2 mb-6">
+          <i class="fa-solid fa-microphone text-amber-600"></i>
+          <span>测试要求：不看拼音直接大声读出当页汉字。点击麦克风检测发音，读对即可触发撒花反应！遇到困难可点击“显示拼音”。</span>
+        </div>
+
+        <!-- Single Word Flashcard Mode -->
+        <div class="max-w-xl mx-auto" id="speechContainer">
+          <!-- Single Card injected dynamically -->
+        </div>
+
+        <!-- Flashcard Navigation Buttons -->
+        <div class="flex justify-between items-center max-w-xl mx-auto mt-6 pt-4 border-t border-gray-100">
+          <button onclick="prevWordSpeech()" id="prevWordBtn" class="px-5 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium rounded-xl text-sm transition flex items-center gap-1">
+            <i class="fa-solid fa-chevron-left"></i> 上一个词
+          </button>
+          <button onclick="nextWordSpeech()" id="nextWordBtn" class="px-5 py-2 hsk-orange hover:bg-[#e07946] text-white font-medium rounded-xl text-sm transition flex items-center gap-1 shadow-sm">
+            下一个词 <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex justify-between items-center">
+        <button onclick="goToPage(2)" class="px-6 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium rounded-xl transition">
+          <i class="fa-solid fa-arrow-left mr-1"></i> 返回第二页
+        </button>
+        <button onclick="goToPage(4)" class="px-8 py-3.5 hsk-orange hover:bg-[#e07946] text-white font-bold rounded-xl shadow-lg transition duration-200 flex items-center gap-2">
+          下一页：第四部分（重点句子朗读）
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- PAGE 4: 第四部分 —— 重点句子朗读练习        -->
+    <!-- ========================================== -->
+    <div id="page4" class="page">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-orange-100 mb-6">
+        <div class="border-b border-gray-100 pb-4 mb-6">
+          <h2 class="text-xl sm:text-2xl font-bold text-gray-800 flex items-center gap-2">
+            <span>第四部分：课文重点句子朗读练习</span>
+            <span class="text-xs bg-orange-100 text-orange-800 px-3 py-1 rounded-full font-normal">录音&回放&通关撒花</span>
+          </h2>
+          <p class="text-gray-500 text-sm mt-1">Part 4: Key Sentence Oral Practice with Voice Recording, Playback & Confetti Feedback</p>
+        </div>
+
+        <div class="space-y-6" id="sentenceContainer">
+          <!-- Sentence cards -->
+        </div>
+      </div>
+
+      <div class="flex justify-between items-center">
+        <button onclick="goToPage(3)" class="px-6 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium rounded-xl transition">
+          <i class="fa-solid fa-arrow-left mr-1"></i> 返回第三页
+        </button>
+        <button onclick="goToPage(5)" class="px-8 py-3.5 hsk-orange hover:bg-[#e07946] text-white font-bold rounded-xl shadow-lg transition duration-200 flex items-center gap-2">
+          下一页：第五部分（课文问答）
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- PAGE 5: 第五部分 —— 课文问答 (Q&A)          -->
+    <!-- ========================================== -->
+    <div id="page5" class="page">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-orange-100 mb-6">
+        
+        <div class="border-b border-gray-100 pb-4 mb-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+          <div>
+            <div class="flex items-center gap-2 text-xl sm:text-2xl font-bold text-gray-800">
+              <span class="text-orange-500 font-serif text-2xl">></span>
+              <span>第五部分：分角色朗读对话，读后回答问题。</span>
+            </div>
+            <p class="text-gray-500 text-sm italic mt-1 pl-5">
+              Part 5: Role-play the dialogue and then answer the questions (Voice input & auto-grading supported).
+            </p>
+          </div>
+
+          <div class="hidden sm:flex items-center gap-2 bg-orange-50 px-4 py-2 rounded-2xl border border-orange-200">
+            <i class="fa-solid fa-microphone-lines text-orange-600 text-xl"></i>
+            <span class="text-xs text-orange-900 font-medium">支持语音录音转文字 + 智能自动打分</span>
+          </div>
+        </div>
+
+        <div class="space-y-6">
+          
+          <!-- Question 1 -->
+          <div class="bg-orange-50/30 border border-orange-100 rounded-2xl p-5" id="qaBox_1">
+            <div class="text-base sm:text-lg font-bold text-gray-800 mb-2 flex items-start gap-2">
+              <span class="text-orange-600">(1)</span>
+              <span>他们为什么到晚了？</span>
+            </div>
+
+            <div class="relative mb-3">
+              <textarea 
+                id="qaText1" 
+                rows="2" 
+                placeholder="请点击下方“语音录音输入”口述答案，或直接打字输入..."
+                class="w-full p-3.5 bg-white rounded-xl border border-gray-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 text-sm sm:text-base outline-none transition"
+              ></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <button 
+                id="qaMicBtn1"
+                onclick="toggleVoiceInputQA(1)"
+                class="px-4 py-2 bg-red-500 hover:bg-red-600 text-white font-medium rounded-xl text-xs sm:text-sm transition flex items-center gap-1.5 shadow-sm"
+              >
+                <i class="fa-solid fa-microphone"></i>
+                <span id="qaMicText1">语音录音输入</span>
+              </button>
+
+              <div class="text-xs text-gray-500 font-medium">
+                得分状态：<span id="qaScoreText1" class="font-bold text-gray-600">未检测</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Question 2 -->
+          <div class="bg-orange-50/30 border border-orange-100 rounded-2xl p-5" id="qaBox_2">
+            <div class="text-base sm:text-lg font-bold text-gray-800 mb-2 flex items-start gap-2">
+              <span class="text-orange-600">(2)</span>
+              <span>他们有几个行李箱？</span>
+            </div>
+
+            <div class="relative mb-3">
+              <textarea 
+                id="qaText2" 
+                rows="2" 
+                placeholder="请点击下方“语音录音输入”口述答案，或直接打字输入..."
+                class="w-full p-3.5 bg-white rounded-xl border border-gray-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 text-sm sm:text-base outline-none transition"
+              ></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <button 
+                id="qaMicBtn2"
+                onclick="toggleVoiceInputQA(2)"
+                class="px-4 py-2 bg-red-500 hover:bg-red-600 text-white font-medium rounded-xl text-xs sm:text-sm transition flex items-center gap-1.5 shadow-sm"
+              >
+                <i class="fa-solid fa-microphone"></i>
+                <span id="qaMicText2">语音录音输入</span>
+              </button>
+
+              <div class="text-xs text-gray-500 font-medium">
+                得分状态：<span id="qaScoreText2" class="font-bold text-gray-600">未检测</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Question 3 -->
+          <div class="bg-orange-50/30 border border-orange-100 rounded-2xl p-5" id="qaBox_3">
+            <div class="text-base sm:text-lg font-bold text-gray-800 mb-2 flex items-start gap-2">
+              <span class="text-orange-600">(3)</span>
+              <span>宾馆离机场远吗？</span>
+            </div>
+
+            <div class="relative mb-3">
+              <textarea 
+                id="qaText3" 
+                rows="2" 
+                placeholder="请点击下方“语音录音输入”口述答案，或直接打字输入..."
+                class="w-full p-3.5 bg-white rounded-xl border border-gray-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 text-sm sm:text-base outline-none transition"
+              ></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <button 
+                id="qaMicBtn3"
+                onclick="toggleVoiceInputQA(3)"
+                class="px-4 py-2 bg-red-500 hover:bg-red-600 text-white font-medium rounded-xl text-xs sm:text-sm transition flex items-center gap-1.5 shadow-sm"
+              >
+                <i class="fa-solid fa-microphone"></i>
+                <span id="qaMicText3">语音录音输入</span>
+              </button>
+
+              <div class="text-xs text-gray-500 font-medium">
+                得分状态：<span id="qaScoreText3" class="font-bold text-gray-600">未检测</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="mt-8 pt-4 border-t border-gray-100 flex justify-between items-center">
+          <button onclick="resetQA()" class="px-5 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium rounded-xl transition">
+            <i class="fa-solid fa-rotate-right mr-1"></i> 重置清空
+          </button>
+          <button onclick="gradeQA()" class="px-7 py-2.5 hsk-orange hover:bg-[#e07946] text-white font-bold rounded-xl shadow-md transition">
+            <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> 提交自动打分
+          </button>
+        </div>
+
+      </div>
+
+      <div class="flex justify-between items-center">
+        <button onclick="goToPage(4)" class="px-6 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium rounded-xl transition">
+          <i class="fa-solid fa-arrow-left mr-1"></i> 返回第四页
+        </button>
+        <button onclick="triggerConfetti(); showModal('fa-solid fa-crown text-amber-500 bg-amber-50', '本课学习顺利完成！🎉', '恭喜你！完成了 HSK 3 第4课 课文3 的全词查读、单选、认读、句子朗读与语音问答！');" class="px-8 py-3.5 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl shadow-lg transition flex items-center gap-2">
+          <i class="fa-solid fa-trophy"></i> 完成本课学习
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Result Modal -->
+  <div id="resultModal" class="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4 z-50 hidden opacity-0 transition-opacity duration-300">
+    <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full text-center shadow-2xl transform scale-95 transition-transform duration-300" id="modalCard">
+      <div id="modalIcon" class="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl"></div>
+      <h3 id="modalTitle" class="text-2xl font-bold text-gray-800 mb-2"></h3>
+      <p id="modalMessage" class="text-gray-600 mb-6 leading-relaxed"></p>
+      <button onclick="closeModal()" class="w-full py-3 hsk-orange hover:bg-[#e07946] text-white font-bold rounded-xl shadow-md transition">
+        确定 / OK
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // Target Vocabulary Data (#18 - #24 from Image 1)
+    const vocabData = [
+      { id: 18, word: '欢迎', pinyin: 'huānyíng', pos: 'v.', english: 'welcome', choices: ['welcome', 'goodbye', 'thank', 'apologize'] },
+      { id: 19, word: '司机', pinyin: 'sījī', pos: 'n.', english: 'driver', choices: ['driver', 'passenger', 'guide', 'pilot'] },
+      { id: 20, word: '晚点', pinyin: 'wǎndiǎn', pos: 'v.', english: '(of a train, ship, etc.) be late', choices: ['(of a train, ship, etc.) be late', 'arrive early', 'take off', 'park'] },
+      { id: 21, word: '久', pinyin: 'jiǔ', pos: 'adj.', english: 'long', choices: ['long', 'short', 'soon', 'fast'] },
+      { id: 22, word: '除了', pinyin: 'chúle', pos: 'prep.', english: 'besides; except', choices: ['besides; except', 'because of', 'according to', 'towards'] },
+      { id: 23, word: '以外', pinyin: 'yǐwài', pos: 'n.', english: 'other than; except', choices: ['other than; except', 'inside', 'above', 'before'] },
+      { id: 24, word: '先', pinyin: 'xiān', pos: 'adv.', english: 'first', choices: ['first', 'later', 'already', 'again'] }
+    ];
+
+    // All-words segmented dialogue lines for Text 3 (every single word has pinyin, pos, english)
+    const dialogueLines = [
+      {
+        speaker: '小李',
+        avatar: 'https://i.ibb.co.com/hxdZGkcS/image.png',
+        tokens: [
+          { text: '欢迎', pinyin: 'huānyíng', pos: 'v.', en: 'welcome', isNew: true },
+          { text: '你们', pinyin: 'nǐmen', pos: 'pron.', en: 'you (plural)' },
+          { text: '！', punct: true },
+          { text: '我', pinyin: 'wǒ', pos: 'pron.', en: 'I; me' },
+          { text: '是', pinyin: 'shì', pos: 'v.', en: 'to be' },
+          { text: '你们', pinyin: 'nǐmen', pos: 'pron.', en: 'your (plural)' },
+          { text: '的', pinyin: 'de', pos: 'part.', en: 'possessive particle' },
+          { text: '司机', pinyin: 'sījī', pos: 'n.', en: 'driver', isNew: true },
+          { text: '，', punct: true },
+          { text: '我', pinyin: 'wǒ', pos: 'pron.', en: 'I' },
+          { text: '姓', pinyin: 'xìng', pos: 'v./n.', en: 'surname; be surnamed' },
+          { text: '李', pinyin: 'Lǐ', pos: 'n.', en: 'Li (a common surname)' },
+          { text: '，', punct: true },
+          { text: '叫', pinyin: 'jiào', pos: 'v.', en: 'call' },
+          { text: '我', pinyin: 'wǒ', pos: 'pron.', en: 'me' },
+          { text: '小李', pinyin: 'Xiǎo Lǐ', pos: 'n.', en: 'Little Li' },
+          { text: '就', pinyin: 'jiù', pos: 'adv.', en: 'just; then' },
+          { text: '可以', pinyin: 'kěyǐ', pos: 'aux.', en: 'can; may; okay' },
+          { text: '。', punct: true }
+        ]
+      },
+      {
+        speaker: '杨同乐',
+        avatar: 'https://i.ibb.co.com/Q33vzTqP/image.png',
+        tokens: [
+          { text: '您', pinyin: 'nín', pos: 'pron.', en: 'you (polite)' },
+          { text: '好', pinyin: 'hǎo', pos: 'adj.', en: 'good; well' },
+          { text: '！', punct: true },
+          { text: '不好意思', pinyin: 'bù hǎoyìsi', pos: 'v.', en: 'feel embarrassed; excuse me' },
+          { text: '，', punct: true },
+          { text: '飞机', pinyin: 'fēijī', pos: 'n.', en: 'airplane' },
+          { text: '晚点', pinyin: 'wǎndiǎn', pos: 'v.', en: 'be late (flight/train/etc.)', isNew: true },
+          { text: '了', pinyin: 'le', pos: 'part.', en: 'change of state' },
+          { text: '，', punct: true },
+          { text: '让', pinyin: 'ràng', pos: 'v.', en: 'let; make' },
+          { text: '您', pinyin: 'nín', pos: 'pron.', en: 'you (polite)' },
+          { text: '久', pinyin: 'jiǔ', pos: 'adj.', en: 'long (time)', isNew: true },
+          { text: '等', pinyin: 'děng', pos: 'v.', en: 'wait' },
+          { text: '了', pinyin: 'le', pos: 'part.', en: 'aspect/modal particle' },
+          { text: '。', punct: true }
+        ]
+      },
+      {
+        speaker: '小李',
+        avatar: 'https://i.ibb.co.com/hxdZGkcS/image.png',
+        tokens: [
+          { text: '没关系', pinyin: 'méi guānxi', pos: 'v.', en: "it doesn't matter; never mind" },
+          { text: '。', punct: true },
+          { text: '除了', pinyin: 'chúle', pos: 'prep.', en: 'besides; except', isNew: true },
+          { text: '这个', pinyin: 'zhège', pos: 'pron.', en: 'this' },
+          { text: '行李箱', pinyin: 'xínglixiāng', pos: 'n.', en: 'suitcase' },
+          { text: '以外', pinyin: 'yǐwài', pos: 'n.', en: 'other than; except', isNew: true },
+          { text: '，', punct: true },
+          { text: '还有', pinyin: 'hái yǒu', pos: 'v.', en: 'there is also; also have' },
+          { text: '别的', pinyin: 'biéde', pos: 'pron.', en: 'other' },
+          { text: '东西', pinyin: 'dōngxi', pos: 'n.', en: 'thing; stuff' },
+          { text: '吗', pinyin: 'ma', pos: 'part.', en: 'question particle' },
+          { text: '？', punct: true }
+        ]
+      },
+      {
+        speaker: '杨同乐',
+        avatar: 'https://i.ibb.co.com/Q33vzTqP/image.png',
+        tokens: [
+          { text: '还有', pinyin: 'hái yǒu', pos: 'v.', en: 'there is also' },
+          { text: '一个', pinyin: 'yí ge', pos: 'num.+m.', en: 'one (general measure word)' },
+          { text: '包', pinyin: 'bāo', pos: 'n.', en: 'bag' },
+          { text: '，', punct: true },
+          { text: '我', pinyin: 'wǒ', pos: 'pron.', en: 'I' },
+          { text: '自己', pinyin: 'zìjǐ', pos: 'pron.', en: 'oneself; by oneself' },
+          { text: '拿', pinyin: 'ná', pos: 'v.', en: 'take; hold; carry' },
+          { text: '就', pinyin: 'jiù', pos: 'adv.', en: 'then; right away' },
+          { text: '可以', pinyin: 'kěyǐ', pos: 'aux.', en: 'can; is fine' },
+          { text: '。', punct: true }
+        ]
+      },
+      {
+        speaker: '小李',
+        avatar: 'https://i.ibb.co.com/hxdZGkcS/image.png',
+        tokens: [
+          { text: '车', pinyin: 'chē', pos: 'n.', en: 'car; vehicle' },
+          { text: '在', pinyin: 'zài', pos: 'prep./v.', en: 'at; in; be at' },
+          { text: '一层', pinyin: 'yì céng', pos: 'num.+m.', en: 'first floor / ground floor' },
+          { text: '，', punct: true },
+          { text: '请', pinyin: 'qǐng', pos: 'v.', en: 'please' },
+          { text: '跟', pinyin: 'gēn', pos: 'prep./v.', en: 'with; follow' },
+          { text: '我', pinyin: 'wǒ', pos: 'pron.', en: 'me' },
+          { text: '来', pinyin: 'lái', pos: 'v.', en: 'come' },
+          { text: '。', punct: true }
+        ]
+      },
+      {
+        speaker: '杨同乐',
+        avatar: 'https://i.ibb.co.com/Q33vzTqP/image.png',
+        tokens: [
+          { text: '我们', pinyin: 'wǒmen', pos: 'pron.', en: 'we; us' },
+          { text: '住', pinyin: 'zhù', pos: 'v.', en: 'live; stay' },
+          { text: '的', pinyin: 'de', pos: 'part.', en: 'attributive particle' },
+          { text: '宾馆', pinyin: 'bīnguǎn', pos: 'n.', en: 'hotel' },
+          { text: '离', pinyin: 'lí', pos: 'prep.', en: 'away from; distance from' },
+          { text: '机场', pinyin: 'jīchǎng', pos: 'n.', en: 'airport' },
+          { text: '远', pinyin: 'yuǎn', pos: 'adj.', en: 'far' },
+          { text: '吗', pinyin: 'ma', pos: 'part.', en: 'question particle' },
+          { text: '？', punct: true }
+        ]
+      },
+      {
+        speaker: '小李',
+        avatar: 'https://i.ibb.co.com/hxdZGkcS/image.png',
+        tokens: [
+          { text: '不', pinyin: 'bù', pos: 'adv.', en: 'not' },
+          { text: '远', pinyin: 'yuǎn', pos: 'adj.', en: 'far' },
+          { text: '，', punct: true },
+          { text: '三十分钟', pinyin: 'sānshí fēnzhōng', pos: 'num.+m.', en: 'thirty minutes' },
+          { text: '就', pinyin: 'jiù', pos: 'adv.', en: 'as soon as / in just' },
+          { text: '能', pinyin: 'néng', pos: 'aux.', en: 'can; be able to' },
+          { text: '到', pinyin: 'dào', pos: 'v.', en: 'arrive; reach' },
+          { text: '。', punct: true },
+          { text: '两位', pinyin: 'liǎng wèi', pos: 'num.+m.', en: 'both of you (polite)' },
+          { text: '到', pinyin: 'dào', pos: 'v.', en: 'arrive' },
+          { text: '了', pinyin: 'le', pos: 'part.', en: 'completion/change' },
+          { text: '可以', pinyin: 'kěyǐ', pos: 'aux.', en: 'can' },
+          { text: '先', pinyin: 'xiān', pos: 'adv.', en: 'first', isNew: true },
+          { text: '休息休息', pinyin: 'xiūxi xiūxi', pos: 'v.', en: 'take a little rest' },
+          { text: '，', punct: true },
+          { text: '晚饭', pinyin: 'wǎnfàn', pos: 'n.', en: 'dinner; supper' },
+          { text: '的', pinyin: 'de', pos: 'part.', en: 'structural particle' },
+          { text: '时候', pinyin: 'shíhou', pos: 'n.', en: 'time; moment' },
+          { text: '我', pinyin: 'wǒ', pos: 'pron.', en: 'I' },
+          { text: '叫', pinyin: 'jiào', pos: 'v.', en: 'call; notify' },
+          { text: '你们', pinyin: 'nǐmen', pos: 'pron.', en: 'you (plural)' },
+          { text: '。', punct: true }
+        ]
+      }
+    ];
+
+    // Key Sentences Data for Part 4
+    const sentenceData = [
+      {
+        id: 1,
+        pinyin: 'Bù hǎoyìsi, fēijī wǎndiǎn le, ràng nín jiǔ děng le.',
+        text: '不好意思，飞机晚点了，让您久等了。',
+        english: 'Sorry, the flight was delayed and kept you waiting for a long time.',
+        keyPhrases: ['不好意思', '飞机', '晚点', '久等']
+      },
+      {
+        id: 2,
+        pinyin: 'Chúle zhège xínglixiāng yǐwài, hái yǒu biéde dōngxi ma?',
+        text: '除了这个行李箱以外，还有别的东西吗？',
+        english: 'Besides this suitcase, is there anything else?',
+        keyPhrases: ['除了', '行李箱', '以外', '别的', '东西']
+      },
+      {
+        id: 3,
+        pinyin: 'Bù yuǎn, sānshí fēnzhōng jiù néng dào.',
+        text: '不远，三十分钟就能到。',
+        english: 'Not far; we can get there in thirty minutes.',
+        keyPhrases: ['不远', '三十分钟', '能到']
+      }
+    ];
+
+    // Speech Synthesis
+    const synth = window.speechSynthesis;
+    function speakText(text) {
+      if (!synth) return;
+      synth.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'zh-CN';
+      utterance.rate = 0.85;
+      synth.speak(utterance);
+    }
+
+    function speakAllVocab() {
+      const words = vocabData.map(v => v.word).join('，');
+      speakText(words);
+    }
+
+    // Navigation
+    function goToPage(pageNum) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(`page${pageNum}`).classList.add('active');
+
+      [1, 2, 3, 4, 5].forEach(i => {
+        const btn = document.getElementById(`tabBtn${i}`);
+        if (btn) {
+          if (i === pageNum) {
+            btn.className = "text-xs px-2.5 py-1.5 rounded-lg bg-white text-orange-800 font-bold shadow-xs transition";
+          } else {
+            btn.className = "text-xs px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 transition text-white";
+          }
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Render Dialogue with Hover Tooltips on EVERY Word
+    function renderDialogue() {
+      const container = document.getElementById('dialogueContainer');
+      const bubblesHtml = dialogueLines.map(line => {
+        const tokensHtml = line.tokens.map(tok => {
+          if (tok.punct) {
+            return `<span>${tok.text}</span>`;
+          }
+          const cls = tok.isNew ? 'vocab-hl' : 'word-tip';
+          const accentColor = tok.isNew ? 'text-orange-300' : 'text-amber-300';
+          return `
+            <span class="${cls}" tabindex="0" onclick="speakText('${tok.text}')">
+              ${tok.text}
+              <span class="vocab-tooltip bg-slate-800 text-white rounded-xl p-3 text-xs shadow-xl">
+                <strong class="${accentColor} text-sm block font-mono">${tok.pinyin}</strong>
+                <span class="text-gray-300 block mt-0.5">${tok.pos} ${tok.en}</span>
+                <span class="block mt-1 text-[10px] text-orange-200">🔊 点击听发音</span>
+              </span>
+            </span>
+          `;
+        }).join('');
+
+        return `
+          <div class="flex items-start gap-3">
+            <img src="${line.avatar}" alt="${line.speaker}" class="w-11 h-11 rounded-full border-2 border-orange-400 shadow-sm object-cover flex-shrink-0" onerror="this.src='https://placehold.co/100x100/F28C5A/ffffff?text=HSK3';" />
+            <div>
+              <span class="text-xs font-semibold text-gray-500 ml-1">${line.speaker}</span>
+              <div class="bg-orange-50/40 border border-orange-100 rounded-2xl rounded-tl-none p-3.5 mt-1 text-sm sm:text-base text-gray-800 shadow-2xs leading-loose">
+                ${tokensHtml}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const fullDialogueText = dialogueLines
+        .map(l => l.tokens.map(t => t.text).join(''))
+        .join('');
+
+      container.innerHTML = `
+        <div class="space-y-4">${bubblesHtml}</div>
+        <div class="mt-4 pt-3 border-t border-orange-100 flex justify-between items-center text-xs text-gray-500">
+          <span><i class="fa-solid fa-volume-high text-orange-500 mr-1"></i> 全文朗读：</span>
+          <button onclick="speakText('${fullDialogueText}')" class="bg-orange-50 hover:bg-orange-100 text-orange-800 px-3.5 py-1.5 rounded-lg border border-orange-200 font-medium transition">
+            <i class="fa-solid fa-play mr-1"></i> 播放对话录音
+          </button>
+        </div>
+      `;
+    }
+
+    // Render Sidebar Words (#18 - #24)
+    function renderSidebar() {
+      const container = document.getElementById('wordListSidebar');
+      container.innerHTML = vocabData.map(v => `
+        <div onclick="speakText('${v.word}')" class="bg-white rounded-xl p-2.5 border border-orange-100 flex items-center justify-between shadow-2xs hover:border-orange-300 transition cursor-pointer">
+          <div class="flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-orange-100 text-orange-800 text-[10px] font-bold flex items-center justify-center">${v.id}</span>
+            <div>
+              <div class="flex items-baseline gap-1.5">
+                <span class="font-bold text-gray-800 text-sm">${v.word}</span>
+                <span class="text-[11px] text-orange-600 font-mono">${v.pinyin}</span>
+              </div>
+              <div class="text-[10px] text-gray-500">${v.pos} ${v.english}</div>
+            </div>
+          </div>
+          <i class="fa-solid fa-volume-low text-orange-500 text-xs"></i>
+        </div>
+      `).join('');
+    }
+
+    // Deterministic Shuffling Helper for Options
+    function getShuffledChoices(item) {
+      const array = [...item.choices];
+      let hash = 0;
+      for (let i = 0; i < item.word.length; i++) {
+        hash = item.word.charCodeAt(i) + ((hash << 5) - hash);
+      }
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.abs((hash + i * 13) % (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+
+    // Quiz Part 1 Logic
+    let userAnswers = {};
+
+    function renderQuizPart1() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = vocabData.map((item, idx) => {
+        const choices = getShuffledChoices(item);
+        const labels = ['A', 'B', 'C', 'D'];
+        return `
+          <div class="bg-orange-50/30 rounded-2xl p-4 border border-orange-100">
+            <div class="text-base font-bold text-gray-800 mb-3 flex items-center gap-2">
+              <span class="bg-orange-500 text-white rounded-lg px-2.5 py-0.5 text-xs font-semibold">${idx + 1}</span>
+              <span>生词“<strong class="text-orange-700 text-lg">${item.word}</strong>”的正确英文释义是？</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${choices.map((opt, optIdx) => `
+                <div 
+                  onclick="selectQuizOption(${item.id}, ${optIdx})"
+                  id="opt_${item.id}_${optIdx}"
+                  class="quiz-option bg-white rounded-xl p-3 px-4 border border-gray-200 text-gray-700 text-sm flex items-center justify-between"
+                >
+                  <span><strong class="text-orange-600 font-semibold mr-1.5">${labels[optIdx]}.</strong>${opt}</span>
+                  <i class="fa-regular fa-circle text-gray-300 opt-icon"></i>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectQuizOption(wordId, selectedOptIdx) {
+      const item = vocabData.find(v => v.id === wordId);
+      const choices = getShuffledChoices(item);
+      const selectedChoiceStr = choices[selectedOptIdx];
+      userAnswers[wordId] = selectedChoiceStr;
+
+      choices.forEach((_, idx) => {
+        const el = document.getElementById(`opt_${wordId}_${idx}`);
+        if (el) {
+          const icon = el.querySelector('.opt-icon');
+          if (idx === selectedOptIdx) {
+            el.className = 'quiz-option selected bg-orange-500 text-white rounded-xl p-3 px-4 border border-orange-500 text-sm flex items-center justify-between';
+            if (icon) icon.className = 'fa-solid fa-circle-check text-white opt-icon';
+          } else {
+            el.className = 'quiz-option bg-white rounded-xl p-3 px-4 border border-gray-200 text-gray-700 text-sm flex items-center justify-between';
+            if (icon) icon.className = 'fa-regular fa-circle text-gray-300 opt-icon';
+          }
+        }
+      });
+    }
+
+    function submitQuiz() {
+      if (Object.keys(userAnswers).length < vocabData.length) {
+        showModal('fa-solid fa-triangle-exclamation text-amber-500 bg-amber-50', '未完成题目', `请回答完所有 ${vocabData.length} 道选择题后再提交！`);
+        return;
+      }
+
+      let correctCount = 0;
+      vocabData.forEach(item => {
+        const selected = userAnswers[item.id];
+        const isCorrect = selected === item.english;
+        if (isCorrect) correctCount++;
+
+        const choices = getShuffledChoices(item);
+        choices.forEach((opt, idx) => {
+          const el = document.getElementById(`opt_${item.id}_${idx}`);
+          if (el) {
+            el.classList.remove('selected');
+            if (opt === item.english) {
+              el.classList.add('correct');
+            } else if (opt === selected && !isCorrect) {
+              el.classList.add('wrong');
+            }
+          }
+        });
+      });
+
+      const score = Math.round((correctCount / vocabData.length) * 100);
+      document.getElementById('quizScoreTag').innerText = `${score} 分`;
+
+      if (score === 100) {
+        triggerConfetti();
+        showModal('fa-solid fa-trophy text-orange-500 bg-orange-50', '全对！满分！', '恭喜你！单项选择题全部答对（得分：100分）！');
+      } else {
+        showModal('fa-solid fa-chart-bar text-blue-500 bg-blue-50', '测试结果', `得分：${score} 分（答对 ${correctCount}/${vocabData.length} 题）。正确选项已绿框标注。`);
+      }
+    }
+
+    function resetQuiz() {
+      userAnswers = {};
+      document.getElementById('quizScoreTag').innerText = '未提交';
+      renderQuizPart1();
+    }
+
+    // Speech Recognition Setup
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    // Part 2: Single Word Oral Test State & Logic
+    let currentSpeechIndex = 0;
+
+    function renderSpeechTest() {
+      const container = document.getElementById('speechContainer');
+      const item = vocabData[currentSpeechIndex];
+      const isSingleChar = item.word.length === 1;
+
+      document.getElementById('speechWordIndexTag').innerText = currentSpeechIndex + 1;
+      document.getElementById('speechTotalWordsTag').innerText = vocabData.length;
+
+      container.innerHTML = `
+        <div class="bg-orange-50/40 border-2 border-orange-100 rounded-3xl p-6 sm:p-8 flex flex-col items-center justify-between shadow-sm min-h-[280px]">
+          <div class="w-full flex justify-between items-start mb-4">
+            <span class="bg-orange-100 text-orange-800 text-xs px-3 py-1 rounded-full font-bold">生词 #${item.id}</span>
+            <span id="speechStatus_${item.id}" class="text-xs text-gray-500 font-medium bg-white px-3 py-1 rounded-lg border border-orange-200">
+              请朗读该词语
+            </span>
+          </div>
+
+          <!-- Character Display (No pinyin by default) -->
+          <div class="text-center my-3">
+            <span class="text-4xl sm:text-5xl font-bold text-gray-800 tracking-widest block">${item.word}</span>
+            <div id="pinyinHint_${item.id}" class="text-base text-orange-600 font-mono mt-3 hidden">
+              拼音: ${item.pinyin}
+            </div>
+            ${isSingleChar ? `
+              <div class="mt-3 text-xs sm:text-sm text-orange-800 font-medium bg-orange-100/80 border border-orange-200 px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5">
+                <i class="fa-solid fa-lightbulb text-amber-500"></i>
+                <span>想一想，用这个字可以组成哪些词语呢？</span>
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Three Action Buttons Bar -->
+          <div class="w-full mt-6 pt-4 border-t border-orange-100 flex items-center justify-center gap-3 sm:gap-4">
+            <!-- Left: Toggle Pinyin Hint -->
+            <button 
+              onclick="toggleHint(${item.id})" 
+              class="flex-1 max-w-[140px] py-2.5 px-3 bg-white hover:bg-orange-50 text-orange-800 border border-orange-200 rounded-xl text-xs sm:text-sm font-medium transition shadow-2xs flex items-center justify-center gap-1.5"
+            >
+              <i class="fa-regular fa-eye text-orange-600"></i>
+              <span id="hintBtn_${item.id}">显示拼音</span>
+            </button>
+
+            <!-- Middle: Start Recording / Speech Recognition -->
+            <button 
+              onclick="startWordSpeech(${item.id}, '${item.word}')" 
+              id="micBtn_${item.id}" 
+              class="flex-1 max-w-[160px] py-2.5 px-3 bg-red-500 hover:bg-red-600 text-white rounded-xl text-xs sm:text-sm font-bold transition shadow-md hover:shadow-lg flex items-center justify-center gap-1.5"
+            >
+              <i class="fa-solid fa-microphone"></i>
+              <span>点击朗读</span>
+            </button>
+
+            <!-- Right: Prelisten Demo TTS -->
+            <button 
+              onclick="speakText('${item.word}')" 
+              class="flex-1 max-w-[140px] py-2.5 px-3 bg-white hover:bg-orange-50 text-orange-800 border border-orange-200 rounded-xl text-xs sm:text-sm font-medium transition shadow-2xs flex items-center justify-center gap-1.5"
+            >
+              <i class="fa-solid fa-volume-high text-orange-600"></i>
+              <span>示范发音</span>
+            </button>
+          </div>
+        </div>
+      `;
+
+      // Update Nav Buttons State
+      document.getElementById('prevWordBtn').disabled = currentSpeechIndex === 0;
+      document.getElementById('prevWordBtn').className = currentSpeechIndex === 0 
+        ? "px-5 py-2 bg-gray-100 text-gray-300 font-medium rounded-xl text-sm cursor-not-allowed flex items-center gap-1"
+        : "px-5 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium rounded-xl text-sm transition flex items-center gap-1";
+
+      document.getElementById('nextWordBtn').disabled = currentSpeechIndex === vocabData.length - 1;
+      document.getElementById('nextWordBtn').className = currentSpeechIndex === vocabData.length - 1
+        ? "px-5 py-2 bg-gray-100 text-gray-300 font-medium rounded-xl text-sm cursor-not-allowed flex items-center gap-1"
+        : "px-5 py-2 hsk-orange hover:bg-[#e07946] text-white font-medium rounded-xl text-sm transition flex items-center gap-1 shadow-sm";
+    }
+
+    function prevWordSpeech() {
+      if (currentSpeechIndex > 0) {
+        currentSpeechIndex--;
+        renderSpeechTest();
+      }
+    }
+
+    function nextWordSpeech() {
+      if (currentSpeechIndex < vocabData.length - 1) {
+        currentSpeechIndex++;
+        renderSpeechTest();
+      }
+    }
+
+    function toggleHint(id) {
+      const el = document.getElementById(`pinyinHint_${id}`);
+      const btn = document.getElementById(`hintBtn_${id}`);
+      if (el.classList.contains('hidden')) {
+        el.classList.remove('hidden');
+        btn.innerText = '隐藏拼音';
+      } else {
+        el.classList.add('hidden');
+        btn.innerText = '显示拼音';
+      }
+    }
+
+    function startWordSpeech(id, targetWord) {
+      if (!SpeechRecognition) {
+        showModal('fa-solid fa-circle-info text-amber-500 bg-amber-50', '提示', '请使用 Chrome 或 Edge 浏览器体验语音识别功能。');
+        return;
+      }
+
+      const rec = new SpeechRecognition();
+      rec.lang = 'zh-CN';
+      rec.continuous = false;
+      rec.interimResults = false;
+
+      const btn = document.getElementById(`micBtn_${id}`);
+      const status = document.getElementById(`speechStatus_${id}`);
+
+      btn.classList.add('mic-recording');
+      status.innerHTML = `<span class="text-red-500 font-bold"><i class="fa-solid fa-wave-square animate-pulse mr-1"></i>请朗读该词...</span>`;
+
+      rec.start();
+
+      rec.onresult = (event) => {
+        const transcript = event.results[0][0].transcript.trim();
+        btn.classList.remove('mic-recording');
+
+        if (transcript.includes(targetWord) || targetWord.includes(transcript)) {
+          triggerConfetti();
+          status.innerHTML = `<span class="text-emerald-600 font-bold"><i class="fa-solid fa-circle-check mr-1"></i>读对了! ("${transcript}") 🎉</span>`;
+          speakText('读得非常好');
+        } else {
+          status.innerHTML = `<span class="text-red-500 font-medium"><i class="fa-solid fa-xmark mr-1"></i>识别为 "${transcript}"，请再试一次</span>`;
+        }
+      };
+
+      rec.onerror = () => {
+        btn.classList.remove('mic-recording');
+        status.innerHTML = `<span class="text-amber-600">未清楚识别，请再试一次</span>`;
+      };
+    }
+
+    // Part 4: Sentence Recording & Playback Logic
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let sentenceAudioMap = {};
+    let isRecordingMap = {};
+
+    function renderSentencePractice() {
+      const container = document.getElementById('sentenceContainer');
+      container.innerHTML = sentenceData.map(s => `
+        <div class="bg-orange-50/30 border border-orange-100 rounded-2xl p-5 shadow-2xs">
+          <div class="mb-4">
+            <span class="text-xs text-orange-700 font-mono block mb-1">${s.pinyin}</span>
+            <h4 class="text-base sm:text-lg font-bold text-gray-800 leading-snug">${s.text}</h4>
+            <p class="text-xs text-gray-500 italic mt-1">${s.english}</p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-3 rounded-xl border border-orange-100">
+            <button onclick="speakText('${s.text}')" class="px-3.5 py-2 bg-orange-50 hover:bg-orange-100 text-orange-800 font-medium rounded-lg text-xs sm:text-sm transition flex items-center gap-1.5">
+              <i class="fa-solid fa-volume-high text-orange-600"></i> 示范音
+            </button>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button 
+                id="recBtn_${s.id}" 
+                onclick="toggleSentenceRecord(${s.id})"
+                class="px-4 py-2 bg-red-500 hover:bg-red-600 text-white font-medium rounded-lg text-xs sm:text-sm transition flex items-center gap-1.5 shadow-sm"
+              >
+                <i class="fa-solid fa-microphone"></i>
+                <span id="recText_${s.id}">开始录音</span>
+              </button>
+
+              <button 
+                id="playSelfBtn_${s.id}"
+                onclick="playSelfRecord(${s.id})"
+                disabled
+                class="px-4 py-2 bg-gray-200 text-gray-400 font-medium rounded-lg text-xs sm:text-sm transition flex items-center gap-1.5 cursor-not-allowed"
+              >
+                <i class="fa-solid fa-play"></i> 回放录音
+              </button>
+
+              <button 
+                onclick="evaluateSentenceRec(${s.id})"
+                class="px-4 py-2 hsk-orange hover:bg-[#e07946] text-white font-medium rounded-lg text-xs sm:text-sm transition flex items-center gap-1.5 shadow-sm"
+              >
+                <i class="fa-solid fa-wand-magic-sparkles"></i> 测评通关
+              </button>
+            </div>
+          </div>
+
+          <div id="sentenceStatus_${s.id}" class="mt-2 text-xs text-gray-500 px-1">
+            <i class="fa-solid fa-info-circle text-orange-400"></i> 点击“开始录音”与“回放录音”对比原音，或点击“测评通关”触发撒花奖励
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function toggleSentenceRecord(id) {
+      const recBtn = document.getElementById(`recBtn_${id}`);
+      const recText = document.getElementById(`recText_${id}`);
+      const status = document.getElementById(`sentenceStatus_${id}`);
+
+      if (!isRecordingMap[id]) {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          mediaRecorder = new MediaRecorder(stream);
+          audioChunks = [];
+
+          mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+          mediaRecorder.onstop = () => {
+            const blob = new Blob(audioChunks, { type: 'audio/webm' });
+            sentenceAudioMap[id] = URL.createObjectURL(blob);
+            
+            const playBtn = document.getElementById(`playSelfBtn_${id}`);
+            playBtn.disabled = false;
+            playBtn.className = "px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white font-medium rounded-lg text-xs sm:text-sm transition flex items-center gap-1.5 shadow-sm cursor-pointer";
+          };
+
+          mediaRecorder.start();
+          isRecordingMap[id] = true;
+          recBtn.className = "px-4 py-2 bg-red-600 text-white font-medium rounded-lg text-xs sm:text-sm transition flex items-center gap-1.5 mic-recording";
+          recText.innerText = "停止录音";
+          status.innerHTML = `<span class="text-red-500 font-bold">正在录音中... (请大声朗读)</span>`;
+        } catch (err) {
+          showModal('fa-solid fa-triangle-exclamation text-amber-500 bg-amber-50', '权限警告', '请在浏览器允许网页访问麦克风。');
+        }
+      } else {
+        if (mediaRecorder) mediaRecorder.stop();
+        isRecordingMap[id] = false;
+        recBtn.className = "px-4 py-2 bg-red-500 hover:bg-red-600 text-white font-medium rounded-lg text-xs sm:text-sm transition flex items-center gap-1.5 shadow-sm";
+        recText.innerText = "重新录音";
+        status.innerHTML = `<span class="text-emerald-600 font-bold">录音保存成功！点击“回放录音”可播放试听。</span>`;
+      }
+    }
+
+    function playSelfRecord(id) {
+      if (sentenceAudioMap[id]) {
+        const audio = new Audio(sentenceAudioMap[id]);
+        audio.play();
+      }
+    }
+
+    let activeSentenceRec = null;
+
+    function evaluateSentenceRec(id) {
+      if (!SpeechRecognition) {
+        showModal('fa-solid fa-info-circle text-amber-500 bg-amber-50', '提示', '请使用 Chrome 或 Edge 浏览器进行测评。');
+        return;
+      }
+
+      if (activeSentenceRec) {
+        try { activeSentenceRec.stop(); } catch(e) {}
+      }
+
+      const sData = sentenceData.find(s => s.id === id);
+      const status = document.getElementById(`sentenceStatus_${id}`);
+
+      activeSentenceRec = new SpeechRecognition();
+      activeSentenceRec.lang = 'zh-CN';
+      activeSentenceRec.continuous = true;
+      activeSentenceRec.interimResults = true;
+
+      let fullTranscript = '';
+      status.innerHTML = `<span class="text-orange-700 font-bold"><i class="fa-solid fa-wave-square animate-pulse"></i> 正在聆听，请完整朗读整句...</span>`;
+
+      activeSentenceRec.onresult = (e) => {
+        let currentCombined = '';
+        for (let i = 0; i < e.results.length; i++) {
+          currentCombined += e.results[i][0].transcript;
+        }
+        fullTranscript = currentCombined.trim();
+        status.innerHTML = `<span class="text-orange-700 font-medium"><i class="fa-solid fa-wave-square animate-pulse"></i> 正在录音: "${fullTranscript}" ...</span>`;
+      };
+
+      activeSentenceRec.onerror = () => {
+        status.innerHTML = `<span class="text-amber-600">录音检测中断，请重试朗读。</span>`;
+      };
+
+      activeSentenceRec.onend = () => {
+        if (!fullTranscript) {
+          status.innerHTML = `<span class="text-amber-600">未收到清晰发音，请重播或重试。</span>`;
+          return;
+        }
+
+        let matchedCount = 0;
+        sData.keyPhrases.forEach(phrase => {
+          if (fullTranscript.includes(phrase)) matchedCount++;
+        });
+
+        const phraseRatio = matchedCount / sData.keyPhrases.length;
+        const lengthDiff = Math.abs(fullTranscript.length - sData.text.length) / sData.text.length;
+
+        if (phraseRatio >= 0.7 && lengthDiff <= 0.45) {
+          triggerConfetti();
+          status.innerHTML = `<span class="text-emerald-600 font-bold"><i class="fa-solid fa-circle-check"></i> 识别为："${fullTranscript}" (朗读准确流利，通关！🎉)</span>`;
+          speakText('朗读得非常棒，通关成功');
+        } else {
+          status.innerHTML = `<span class="text-amber-700 font-medium"><i class="fa-solid fa-circle-exclamation text-amber-500"></i> 识别为："${fullTranscript}" <br><span class="text-xs text-red-500">（部分词语识别不完整，请参考拼音再试一次）</span></span>`;
+        }
+      };
+
+      activeSentenceRec.start();
+    }
+
+    // Confetti Fireworks Dynamic Reaction
+    function triggerConfetti() {
+      if (typeof confetti === 'function') {
+        confetti({
+          particleCount: 110,
+          spread: 75,
+          origin: { y: 0.6 },
+          colors: ['#F28C5A', '#FFB74D', '#4CAF50', '#FF7043', '#FFD54F']
+        });
+      }
+    }
+
+    // Modal Control Helper
+    function showModal(iconClass, title, message) {
+      const modal = document.getElementById('resultModal');
+      const modalCard = document.getElementById('modalCard');
+      document.getElementById('modalIcon').className = `w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl ${iconClass}`;
+      document.getElementById('modalTitle').innerText = title;
+      document.getElementById('modalMessage').innerHTML = message;
+
+      modal.classList.remove('hidden');
+      setTimeout(() => {
+        modal.classList.remove('opacity-0');
+        modalCard.classList.remove('scale-95');
+        modalCard.classList.add('scale-100');
+      }, 10);
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('resultModal');
+      const modalCard = document.getElementById('modalCard');
+      modal.classList.add('opacity-0');
+      modalCard.classList.remove('scale-100');
+      modalCard.classList.add('scale-95');
+      setTimeout(() => modal.classList.add('hidden'), 300);
+    }
+
+    // Page 5 Q&A Logic (Voice Input + Auto Grading for Image 2 Questions)
+    let qaRecognition = null;
+    let isQARecordingMap = {};
+
+    function toggleVoiceInputQA(qId) {
+      if (!SpeechRecognition) {
+        showModal('fa-solid fa-circle-info text-amber-500 bg-amber-50', '提示', '当前浏览器不支持语音输入，请使用 Chrome 或 Edge 浏览器。');
+        return;
+      }
+
+      const micBtn = document.getElementById(`qaMicBtn${qId}`);
+      const micText = document.getElementById(`qaMicText${qId}`);
+      const textArea = document.getElementById(`qaText${qId}`);
+      const statusText = document.getElementById(`qaScoreText${qId}`);
+
+      if (!isQARecordingMap[qId]) {
+        try {
+          if (qaRecognition) {
+            try { qaRecognition.stop(); } catch(e){}
+          }
+
+          qaRecognition = new SpeechRecognition();
+          qaRecognition.lang = 'zh-CN';
+          qaRecognition.continuous = true;
+          qaRecognition.interimResults = true;
+
+          qaRecognition.onstart = () => {
+            isQARecordingMap[qId] = true;
+            micBtn.classList.add('mic-recording');
+            micText.innerText = '正在录音... (点击停止)';
+            if (statusText) statusText.innerText = '正在聆听回答...';
+          };
+
+          qaRecognition.onresult = (e) => {
+            let transcript = '';
+            for (let i = 0; i < e.results.length; i++) {
+              transcript += e.results[i][0].transcript;
+            }
+            textArea.value = transcript;
+          };
+
+          qaRecognition.onerror = () => {
+            isQARecordingMap[qId] = false;
+            micBtn.classList.remove('mic-recording');
+            micText.innerText = '语音录音输入';
+            if (statusText) statusText.innerText = '录音中断，请重试';
+          };
+
+          qaRecognition.onend = () => {
+            isQARecordingMap[qId] = false;
+            micBtn.classList.remove('mic-recording');
+            micText.innerText = '语音录音输入';
+            if (statusText && textArea.value.trim()) {
+              statusText.innerText = '已完成录音转文字';
+            }
+          };
+
+          qaRecognition.start();
+        } catch (err) {
+          showModal('fa-solid fa-triangle-exclamation text-amber-500 bg-amber-50', '提示', '请在浏览器设置中开启麦克风权限。');
+        }
+      } else {
+        if (qaRecognition) {
+          try { qaRecognition.stop(); } catch(e){}
+        }
+        isQARecordingMap[qId] = false;
+        micBtn.classList.remove('mic-recording');
+        micText.innerText = '语音录音输入';
+      }
+    }
+
+    function gradeQA() {
+      const q1Ans = document.getElementById('qaText1').value.trim();
+      const q2Ans = document.getElementById('qaText2').value.trim();
+      const q3Ans = document.getElementById('qaText3').value.trim();
+
+      if (!q1Ans && !q2Ans && !q3Ans) {
+        showModal('fa-solid fa-circle-exclamation text-amber-500 bg-amber-50', '提示', '请先使用语音录音或打字回答问题后再提交自动打分。');
+        return;
+      }
+
+      // Q1: 他们为什么到晚了？ -> 飞机晚点了
+      const q1Keywords = ['飞机', '晚点', '晚了'];
+      let q1Score = 0;
+      q1Keywords.forEach(kw => { if (q1Ans.includes(kw)) q1Score += 40; });
+      if (q1Score > 100) q1Score = 100;
+      if (q1Ans && q1Score < 50) q1Score = 60;
+
+      // Q2: 他们有几个行李箱？ -> 一个行李箱（还有一个包）
+      const q2Keywords = ['一个', '1个', '行李箱', '包'];
+      let q2Score = 0;
+      q2Keywords.forEach(kw => { if (q2Ans.includes(kw)) q2Score += 40; });
+      if (q2Score > 100) q2Score = 100;
+      if (q2Ans && q2Score < 50) q2Score = 60;
+
+      // Q3: 宾馆离机场远吗？ -> 不远，三十分钟就能到
+      const q3Keywords = ['不远', '远', '三十分钟', '30分钟', '能到', '到'];
+      let q3Score = 0;
+      q3Keywords.forEach(kw => { if (q3Ans.includes(kw)) q3Score += 35; });
+      if (q3Score > 100) q3Score = 100;
+      if (q3Ans && q3Score < 50) q3Score = 60;
+
+      document.getElementById('qaScoreText1').innerHTML = q1Ans ? `<span class="text-orange-600 font-bold">${q1Score} 分</span>` : '<span class="text-red-500">未回答</span>';
+      document.getElementById('qaScoreText2').innerHTML = q2Ans ? `<span class="text-orange-600 font-bold">${q2Score} 分</span>` : '<span class="text-red-500">未回答</span>';
+      document.getElementById('qaScoreText3').innerHTML = q3Ans ? `<span class="text-orange-600 font-bold">${q3Score} 分</span>` : '<span class="text-red-500">未回答</span>';
+
+      const answeredCount = [q1Ans, q2Ans, q3Ans].filter(Boolean).length;
+      const avgScore = Math.round(((q1Ans ? q1Score : 0) + (q2Ans ? q2Score : 0) + (q3Ans ? q3Score : 0)) / answeredCount);
+
+      const refHtml = `
+        <div class="text-left text-xs sm:text-sm bg-orange-50 p-3 rounded-xl border border-orange-200 mt-3 space-y-1.5">
+          <div class="font-bold text-orange-800">参考答案：</div>
+          <div>(1) 因为飞机晚点了。</div>
+          <div>(2) 他们有一个行李箱（还有一个包）。</div>
+          <div>(3) 不远，三十分钟就能到。</div>
+        </div>
+      `;
+
+      if (avgScore >= 80) {
+        triggerConfetti();
+        showModal('fa-solid fa-trophy text-orange-500 bg-orange-50', `自动打分：${avgScore} 分！🎉`, `太棒了！你的回答准确抓住了课文关键信息！${refHtml}`);
+      } else {
+        showModal('fa-solid fa-chart-line text-blue-500 bg-blue-50', `自动打分：${avgScore} 分`, `回答不错！可以对照参考答案再补充完整关键词哦。${refHtml}`);
+      }
+    }
+
+    function resetQA() {
+      [1, 2, 3].forEach(i => {
+        document.getElementById(`qaText${i}`).value = '';
+        document.getElementById(`qaScoreText${i}`).innerText = '未检测';
+      });
+    }
+
+    // Page Load Init
+    window.onload = () => {
+      renderDialogue();
+      renderSidebar();
+      renderQuizPart1();
+      renderSpeechTest();
+      renderSentencePractice();
+      goToPage(1);
+    };
+  </script>
+</body>
+</html>
